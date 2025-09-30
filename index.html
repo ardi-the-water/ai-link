@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمایش خدمات هوش مصنوعی</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Vazir Matn Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #f3f4f6; /* text-gray-100 */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* ----- Image Comparison Slider ----- */
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 2rem auto;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            aspect-ratio: 1 / 1; /* Makes the slider a square, adjust as needed */
+            cursor: ew-resize;
+        }
+
+        .comparison-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .before-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%; /* Initial position */
+            overflow: hidden;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%; /* Initial position */
+            transform: translateX(-50%);
+            height: 100%;
+            width: 4px;
+            background-color: rgba(255, 255, 255, 0.8);
+            pointer-events: none; /* The handle itself shouldn't be draggable */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .handle-circle {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .handle-circle svg {
+             width: 24px;
+             height: 24px;
+             color: #111827;
+        }
+
+        /* ----- Stunning Button ----- */
+        .stunning-button {
+            background-image: linear-gradient(to right, #4f46e5, #c026d3, #ec4899);
+            background-size: 200% auto;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.4);
+        }
+        
+        .stunning-button:hover {
+            background-position: right center; /* change the direction of the change here */
+            box-shadow: 0 15px 30px -5px rgba(192, 38, 211, 0.5);
+            transform: translateY(-3px);
+        }
+        .stunning-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* ---- Prompt Box ---- */
+        .prompt-box {
+            background: rgba(31, 41, 55, 0.6); /* bg-gray-800 with opacity */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.5); /* gray-600 with opacity */
+        }
+        
+        /* ---- Animations ---- */
+        .animated {
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        .fade-in-up {
+            transform: translateY(30px);
+        }
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---- Contact Section ---- */
+        .contact-section {
+            background: linear-gradient(145deg, #1f2937, #111827);
+            border-top: 1px solid #374151;
+            margin-top: 4rem;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #4f46e5;
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.6);
+        }
+        
+        .services-list li {
+            background-color: rgba(55, 65, 81, 0.4);
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        .services-list li:hover {
+            background-color: rgba(79, 70, 229, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .whatsapp-button {
+            background-color: #25D366;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+            box-shadow: 0 8px 20px rgba(18, 140, 126, 0.5);
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl text-center">
+
+        <!-- Header -->
+        <header class="my-8 animated fade-in-up">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">
+                به ادمین نیازی نداری!
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-400">
+                با هوش مصنوعی، کیفیت تصاویر محصولت رو متحول کن.
+            </p>
+        </header>
+
+        <!-- Image Comparison Slider -->
+        <div id="comparison-slider" class="comparison-slider select-none animated fade-in-up" style="animation-delay: 0.2s;">
+            <!-- After Image (Bottom Layer) -->
+            <img src="https://i.postimg.cc/Z5WJcm6m/d6b2d890-2b17-4b2b-a192-870ce11098a2.jpg" alt="عکس بعد از ادیت با هوش مصنوعی">
+            
+            <!-- Before Image (Top Layer, will be clipped) -->
+            <div id="before-image-div" class="before-image">
+                <img src="https://i.postimg.cc/8CzdhLdh/cf69807b-0f96-4d2a-9d79-f7637d4b9543.jpg" alt="عکس قبل از ادیت">
+            </div>
+
+            <!-- Slider Handle -->
+            <div id="slider-handle" class="slider-handle">
+                <div class="handle-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="my-10 animated fade-in-up" style="animation-delay: 0.4s;">
+            <p class="text-gray-300 md:text-lg">
+                متن زیر رو کپی کن، روی دکمه زیر بزن، عکس محصولتو بفرست و ببین چجوری همه چیز تغییر می‌کنه واست!
+            </p>
+        </div>
+
+        <!-- Prompt Section -->
+        <div class="w-full max-w-2xl mx-auto space-y-4 animated fade-in-up" style="animation-delay: 0.6s;">
+            <!-- Prompt Box -->
+            <div id="prompt-text" class="prompt-box p-4 md:p-6 rounded-xl text-right text-gray-200 text-sm md:text-base leading-relaxed whitespace-pre-wrap">تصویری حرفه‌ای و تبلیغاتی از محصول. محصول با کیفیت بالا، واضح، و بدون تغییر در ماهیت نمایش داده شود. روی یک میز حرفه‌ای با پس‌زمینه بلور شده و مرتبط با محصول قرار گیرد. یک باکس شیشه‌ای سه‌بعدی و شفاف، با افکت جذاب که به صورت برجسته و حرفه‌ای عدد '699T' را نمایش می‌دهد، در تصویر گنجانده شود. نورپردازی حرفه‌ای و واقع‌گرایانه</div>
+
+            <!-- Copy Button -->
+            <button id="copy-button" class="relative w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300">
+                کپی کردن پرامپت
+            </button>
+        </div>
+
+        <!-- Stunning CTA Button -->
+        <div class="mt-12 animated fade-in-up" style="animation-delay: 0.8s;">
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="stunning-button inline-block text-white font-bold text-lg py-4 px-10 rounded-xl">
+                ورود به سایت رایگان هوش مصنوعی
+            </a>
+        </div>
+    </div>
+
+    <!-- Contact Me Section -->
+    <section class="contact-section animated fade-in-up" style="animation-delay: 1s;">
+        <div class="container mx-auto p-4 md:p-8 max-w-4xl text-center">
+            <img src="https://i.postimg.cc/Zn2sQVc2/828edbf7-408f-4af9-ba9f-059ed1f9d4b3.jpg" alt="عکس پروفایل علی" class="mx-auto profile-image">
+            
+            <h2 class="text-2xl md:text-3xl font-bold mt-6 mb-4">
+                هر چیزی که برای رشد کسب و کارت نیازه، من برات انجام میدم! 🚀
+            </h2>
+
+            <div class="max-w-md mx-auto my-8 text-right">
+                <ul class="services-list text-gray-300">
+                    <li><span class="ml-3">🎨</span> طراحی سایت</li>
+                    <li><span class="ml-3">🎬</span> ادیت عکس و فیلم</li>
+                    <li><span class="ml-3">✍️</span> تولید محتوا</li>
+                    <li><span class="ml-3">🤖</span> هوش مصنوعی و ربات ادمین</li>
+                    <li><span class="ml-3">📲</span> اینستاگرام و دایرکت هوشمند</li>
+                    <li><span class="ml-3">📈</span> سئو حرفه ای</li>
+                </ul>
+            </div>
+
+            <p class="text-lg text-gray-300">
+                اگه تو هم می‌خوای کسب و کارت رشد کنه با من تماس بگیر.
+            </p>
+            <p class="text-xl font-bold text-green-400 mt-2 mb-6">
+                ✨ مشاوره رایگان ✨
+            </p>
+            <a href="https://wa.me/+989114618006" target="_blank" rel="noopener noreferrer" class="whatsapp-button inline-flex items-center text-white font-bold text-lg py-3 px-8 rounded-lg">
+                <svg class="w-6 h-6 ml-2" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.001 2.269.655 4.357 1.849 6.075l.202.322-1.225 4.479 4.566-1.19zm9.529-6.942c-.272-.136-1.606-.79-1.855-.878-.247-.088-.427-.136-.607.136-.179.273-.7.878-.86.1054-.158.176-.317.195-.596.06-.279-.135-.443-.24-.728-.225-.562-.82-1.324-1.523-2.031-.553-.55-1.156-1.23-1.293-1.465-.135-.234-.014-.361.121-.485.122-.111.272-.271.408-.407.135-.135.179-.225.27-.375.09-.15.045-.285-.022-.419-.068-.136-.607-1.465-.829-2.001-.22-.536-.442-.463-.607-.472-.15-.008-.328-.008-.507-.008-.179 0-.464.068-.703.336-.24.268-.91.878-1.107 2.131-.195 1.253.24 3.344 1.293 4.566 1.054 1.223 2.658 3.39 6.42 4.566 3.763 1.176 3.763.784 4.434.757.671-.028 2.001-.82 2.27-1.606.27-.785.27-1.464.18-1.606-.09-.141-.27-.225-.542-.361z"></path></svg>
+                <span>تماس در واتساپ</span>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ----- Scroll Animations -----
+            const animatedElements = document.querySelectorAll('.animated');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => observer.observe(el));
+
+            // ----- Image Comparison Slider Logic -----
+            const slider = document.getElementById('comparison-slider');
+            const beforeImageDiv = document.getElementById('before-image-div');
+            const handle = document.getElementById('slider-handle');
+            let isDragging = false;
+
+            const moveSlider = (clientX) => {
+                const rect = slider.getBoundingClientRect();
+                let x = clientX - rect.left;
+                if (x < 0) x = 0;
+                if (x > rect.width) x = rect.width;
+                const percentage = (x / rect.width) * 100;
+                handle.style.left = `${percentage}%`;
+                beforeImageDiv.style.width = `${percentage}%`;
+            };
+
+            slider.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                moveSlider(e.clientX);
+            });
+            slider.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                moveSlider(e.touches[0].clientX);
+            }, { passive: true });
+
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('touchend', () => isDragging = false);
+            
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) moveSlider(e.clientX);
+            });
+            window.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    e.preventDefault();
+                    moveSlider(e.touches[0].clientX);
+                }
+            }, { passive: false });
+
+            // ----- Copy to Clipboard Logic -----
+            const copyButton = document.getElementById('copy-button');
+            const promptText = document.getElementById('prompt-text').innerText;
+            const originalButtonText = copyButton.innerText;
+
+            copyButton.addEventListener('click', () => {
+                copyButton.blur(); // Remove focus from button after click
+                const textarea = document.createElement('textarea');
+                textarea.value = promptText;
+                textarea.style.position = 'absolute';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    
+                    // Visual feedback
+                    copyButton.innerText = 'کپی شد!';
+                    copyButton.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                    copyButton.classList.add('bg-green-500', 'cursor-not-allowed');
+                    copyButton.disabled = true;
+
+                    setTimeout(() => {
+                        copyButton.innerText = originalButtonText;
+                        copyButton.classList.remove('bg-green-500', 'cursor-not-allowed');
+                        copyButton.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                        copyButton.disabled = false;
+                    }, 2000);
+
+                } catch (err) {
+                    console.error('Failed to copy text: ', err);
+                }
+                
+                document.body.removeChild(textarea);
+            });
+        });
+    </script>
+</body>
+</html>
+
